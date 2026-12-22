@@ -10,7 +10,7 @@ An open-source, living 3D office for your AI agents. Run a team of AI agents lik
 
 Design your own organization, give every agent a role, a prompt, a model and permissions, and manage the work from a dashboard. Built for [Claude Code](https://claude.com/claude-code).
 
-[English](README.md) · [Türkçe](README.tr.md) · **[Try the live demo](https://erenayd58.github.io/miniempireos/)** (no install)
+[English](README.md) · [Türkçe](README.tr.md) · **[Try the live demo](https://erenayd58.github.io/miniempireos/)** (no install) · [Watch the 40-second tour](https://github.com/erenayd58/miniempireos/releases/download/v0.1.0/miniempireos-tour.webm)
 
 ![The 3D office](docs/media/office.gif)
 

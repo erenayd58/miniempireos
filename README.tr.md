@@ -10,7 +10,7 @@ Yapay zekâ ajanlarınız için açık kaynaklı, yaşayan 3D ofis. Ajan ekibini
 
 Kendi organizasyonunuzu tasarlayın, her ajana rol, istem (prompt), model ve yetki verin, işi bir panodan yönetin. [Claude Code](https://claude.com/claude-code) için geliştirildi.
 
-[English](README.md) · [Türkçe](README.tr.md) · **[Canlı demoyu deneyin](https://erenayd58.github.io/miniempireos/)** (kurulumsuz)
+[English](README.md) · [Türkçe](README.tr.md) · **[Canlı demoyu deneyin](https://erenayd58.github.io/miniempireos/)** (kurulumsuz) · [40 saniyelik turu izleyin](https://github.com/erenayd58/miniempireos/releases/download/v0.1.0/miniempireos-tour.webm)
 
 ![3D ofis](docs/media/office.gif)
 
