@@ -35,7 +35,7 @@ export interface OfficeAsset {
   dispose(): void;
 }
 
-export async function loadOffice(base = '/office/'): Promise<OfficeAsset> {
+export async function loadOffice(base = `${import.meta.env.BASE_URL}office/`): Promise<OfficeAsset> {
   const get = async (name: string) => {
     const r = await fetch(base + name, { cache: 'no-cache' });
     if (!r.ok) throw new Error(t('Could not read the office file: {name} ({status}). Run "node tools/bake-office.ts".', { name, status: r.status }));

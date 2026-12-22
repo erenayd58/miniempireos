@@ -10,7 +10,7 @@ import { Gallery } from './ui/Gallery.tsx';
 
 createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/galeri" element={<><Gallery /><Toaster /></>} />
         <Route path="*" element={<Root />} />

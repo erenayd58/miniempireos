@@ -26,6 +26,8 @@ import { Projects } from './Projects.tsx';
 import { Settings } from './Settings.tsx';
 import { History } from './History.tsx';
 
+/** Set by the public web demo build (VITE_STATIC_DEMO=1): no server, so the app always runs the built-in sample scenario. */
+const STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === '1';
 const OfficePage = lazy(() => import('../office/OfficePage.tsx'));
 
 function Office() {
@@ -49,7 +51,7 @@ export function Root() {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    if (params.has('demo')) studio.startDemo(); else studio.goLive();
+    if (params.has('demo') || STATIC_DEMO) studio.startDemo(); else studio.goLive();
     return () => studio.stop();
   }, []);
   // Changing the project closes the open panel so it never shows another project's item.
@@ -71,7 +73,7 @@ export function Root() {
     // Pressing Replay again opens the period list.
     if (next === 'replay') navigate('/history');
     else if (next === mode) return;
-    else if (next === 'live') studio.goLive();
+    else if (next === 'live' && !STATIC_DEMO) studio.goLive();
     else studio.startDemo();
   };
 
