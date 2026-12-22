@@ -1,0 +1,21 @@
+{
+  "name": "@miniempireos/core",
+  "version": "0.1.0",
+  "description": "MiniEmpireOS core: event store, rules, organization model, bundles and templates. No UI, no server, no network.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "exports": {
+    "./types": "./types.ts",
+    "./api": "./api.ts",
+    "./actions": "./actions.ts",
+    "./db": "./db.ts",
+    "./queries": "./queries.ts",
+    "./live": "./live.ts",
+    "./org": "./org.ts",
+    "./org-store": "./org-store.ts",
+    "./workflow": "./workflow.ts",
+    "./bundle": "./bundle.ts",
+    "./templates": "./template-store.ts"
+  }
+}

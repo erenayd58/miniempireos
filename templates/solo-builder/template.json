@@ -1,0 +1,6 @@
+{
+  "id": "solo-builder",
+  "name": "Solo Builder",
+  "description": "A tiny team for one person building a project: a planner, a builder, a tester and a reviewer.",
+  "agents": 5
+}

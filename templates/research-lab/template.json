@@ -1,0 +1,6 @@
+{
+  "id": "research-lab",
+  "name": "Research Lab",
+  "description": "A team that investigates a question, checks the evidence and writes up what is known.",
+  "agents": 7
+}

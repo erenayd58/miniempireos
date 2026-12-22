@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<title>MiniEmpireOS</title>
+<rect width="32" height="32" rx="7" fill="#151821"/>
+<path fill="#FFB536" d="M4 14V7L10.5 11 16 3 21.5 11 28 7V14L16 20Z"/>
+<path fill="#F59B18" d="M4 16L15 22V29L4 23Z"/>
+<path fill="#EA7218" d="M28 16L17 22V29L28 23Z"/>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "name": "miniempireos",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "studio": "node cli/studio.ts",
+    "server": "node server/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "start": "node tools/start.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "shot": "node tools/screenshot.ts",
+    "audit:privacy": "node tools/audit-privacy.mjs",
+    "audit:licenses": "node tools/audit-licenses.mjs",
+    "audit": "npm run audit:privacy && npm run audit:licenses",
+    "setup": "node tools/setup.mjs",
+    "bake": "node tools/bake-office.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@hono/node-server": "^2.1.13",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@xyflow/react": "^13.1.0",
+    "clsx": "^2.1.1",
+    "dompurify": "^3.5.1",
+    "hono": "^5.0.3",
+    "lucide-react": "^1.94.0",
+    "marked": "^18.4.2",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "tailwindcss": "^4.3.5",
+    "three-mesh-bvh": "^0.10.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "description": "MiniEmpireOS: an open-source, living 3D office for your AI agents. Build your own AI empire.",
+  "license": "MIT",
+  "private": true
+}

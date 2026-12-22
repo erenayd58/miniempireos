@@ -1,0 +1,13 @@
+This is an automated integration check of the MiniEmpireOS hooks. Be brief: no explanations and no tools beyond what the steps need.
+
+Step 1. Run exactly this command and note the task id it prints (format T-<number>):
+node cli/studio.ts task create --title "Hello doc" --desc "Create docs/hello.md containing one line." --accept "docs/hello.md exists" --assignee builder --reviewer tester --as lead
+
+Step 2. Start the team member "builder" with the Agent tool. Set subagent_type and name to "builder" (the name field is required) and set run_in_background to false: you must wait for builder's result, because steps 3 and 4 come after it and your session ends when you stop. Use this prompt, replacing <ID> with the task id from step 1:
+"You are builder. (1) Run: node cli/studio.ts task start <ID> --as builder (2) Create docs/hello.md with one line of text. (3) Run: node cli/studio.ts task submit <ID> --as builder --text "hello doc written" --files docs/hello.md (4) Use the SendMessage tool, not the studio CLI and not a task comment, to message the lead: set to "main" and message "BUILDER_MESSAGE: <ID> is submitted". If you have no SendMessage tool, substitute nothing and reply exactly NO_SENDMESSAGE. Otherwise reply exactly SENT."
+
+Step 3. When builder returns, run once: node cli/studio.ts task comment <ID> --as lead --text "LEAD_COMMENT: checked"
+
+Do not end your turn before step 3 has run.
+
+Step 4. Reply with one line: the task id and builder's one-word answer.

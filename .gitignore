@@ -1,0 +1,25 @@
+# Local state, logs and screenshots
+/data/
+workspace/
+*.db
+*.db-*
+*.log
+
+# Secrets and personal settings
+.env*
+*.pem
+*.key
+.credentials*
+.claude/settings.local.json
+.claude/*.lock
+.audit-terms.local
+
+node_modules/
+web/dist/
+
+# The user's own organization (created from a template by `npm run setup`)
+/company/
+/CLAUDE.md
+/.claude/agents/
+/.claude/skills/
+/projects/

@@ -1,0 +1,20 @@
+/** Shared UI components. None of them import the data layer; data comes in as props. */
+export { cn } from './cn.ts';
+export { Button, IconButton, type ButtonProps, type IconButtonProps } from './Button.tsx';
+export { Field, Input, Textarea, Select, Switch } from './Form.tsx';
+export { Badge, StatusDot, presenceText, type Tone, type PresenceKind } from './Status.tsx';
+export { TaskStatusIcon, PriorityIcon, taskStatusLabel, priorityLabel } from './TaskIcons.tsx';
+export { Panel, PageHeader, Section, Row, Stat, Meter } from './Layout.tsx';
+export { EmptyState, ErrorState, Skeleton } from './States.tsx';
+export { Tabs, Segmented, type TabItem } from './Tabs.tsx';
+export { Dialog } from './Dialog.tsx';
+export { Drawer } from './Drawer.tsx';
+export { Tooltip } from './Tooltip.tsx';
+export { toast, dismissToast, Toaster } from './Toast.tsx';
+export { Menu, type MenuEntry, type TriggerProps } from './Menu.tsx';
+export { Markdown, renderMarkdown } from './Markdown.tsx';
+export { RelativeTime, formatRelative } from './RelativeTime.tsx';
+export { Kbd } from './Kbd.tsx';
+export { Floating, type Placement } from './Floating.tsx';
+export { DataTable, type Column } from './DataTable.tsx';
+export { AgentAvatar, type AgentAvatarProps } from './AgentAvatar.tsx';
