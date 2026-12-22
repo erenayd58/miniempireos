@@ -40,7 +40,8 @@ const ofType = (t: string) => events().filter((e) => e.type === t);
 
 describe('transcript reader', () => {
   it('derives the project folder name like Claude Code', () => {
-    expect(projectDirName('D:\\ProjectStudio')).toBe('D--ProjectStudio');
+    if (process.platform === 'win32') expect(projectDirName('D:\\ProjectStudio')).toBe('D--ProjectStudio');
+    else expect(projectDirName('/home/x/ProjectStudio')).toBe('-home-x-ProjectStudio');
     expect(defaultProjectsDir('/a/b')).toContain(projectDirName('/a/b'));
   });
 

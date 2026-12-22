@@ -152,7 +152,7 @@ describe('privacy', () => {
     expect(redact('Token usage went up')).toBe('Token usage went up');
   });
   it('does not show paths outside the project or sensitive paths', () => {
-    expect(displayPath('C:/Users/x/a.txt', ROOT)).toBe('[outside project]'); // audit-ignore (fake fixture)
+    expect(displayPath(process.platform === 'win32' ? 'C:/Users/x/a.txt' : '/home/x/a.txt', ROOT)).toBe('[outside project]'); // audit-ignore (fake fixture)
     expect(displayPath('.env.local', ROOT)).toBe('[sensitive file]');
     expect(displayPath('core/db.ts', ROOT)).toBe('core/db.ts');
   });
