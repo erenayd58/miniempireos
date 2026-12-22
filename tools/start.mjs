@@ -1,9 +1,10 @@
 // One command to run MiniEmpireOS: installs dependencies, creates your team on first run, builds the UI and starts the server.
 //   npm start            (or: node tools/start.mjs)
 // Options: --no-open (do not open the browser), --build (force a UI rebuild), --template <id> (first run only)
-// Environment: AGENT_OFFICE_PORT (default 4317), AGENT_OFFICE_DB
+// Environment: AGENT_OFFICE_PORT (default 4317; when unset and the port is taken, the next free one is used), AGENT_OFFICE_DB
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -12,20 +13,34 @@ const args = process.argv.slice(2);
 const fail = (message) => { console.error(`Error: ${message}`); process.exit(1); };
 
 if (Number(process.versions.node.split('.')[0]) < 24) fail(`Node.js 24 or newer is required (installed: ${process.versions.node}). Get it from https://nodejs.org`);
-const port = Number(process.env.AGENT_OFFICE_PORT || process.env.STUDIO_PORT || 4317);
-if (!Number.isInteger(port) || port < 1 || port > 65535) fail('AGENT_OFFICE_PORT must be a number between 1 and 65535.');
-process.env.STUDIO_PORT = String(port);
-const url = `http://127.0.0.1:${port}`;
+const explicitPort = process.env.AGENT_OFFICE_PORT || process.env.STUDIO_PORT;
+const basePort = Number(explicitPort || 4317);
+if (!Number.isInteger(basePort) || basePort < 1 || basePort > 65535) fail('AGENT_OFFICE_PORT must be a number between 1 and 65535.');
+// Same id the server reports at /api/workspace: tells this workspace's server from another MiniEmpireOS on the same machine.
+const workspaceId = createHash('sha256').update(path.resolve(process.env.AGENT_OFFICE_ROOT || ROOT)).digest('hex').slice(0, 16);
+let port = basePort;
+// The page opens on `localhost` (not 127.0.0.1) because the owner-key sign-in (WebAuthn) only works on that name.
+let url = `http://localhost:${port}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** 'app': our server is running, 'free': nothing listens, 'other': something else holds the port. */
-async function probe() {
+/** 'app': this workspace's server is running, 'free': nothing listens, 'other': another program or another MiniEmpireOS workspace holds the port. */
+async function probe(p = port) {
   try {
-    const body = await (await fetch(`${url}/api/snapshot`, { signal: AbortSignal.timeout(3000) })).json();
-    return body?.organization && 'lastEventId' in body ? 'app' : 'other';
+    const body = await (await fetch(`http://127.0.0.1:${p}/api/workspace`, { signal: AbortSignal.timeout(3000) })).json();
+    return body?.id === workspaceId ? 'app' : 'other';
   } catch (error) {
     return error?.cause?.code === 'ECONNREFUSED' ? 'free' : 'other';
   }
+}
+
+async function choosePort() {
+  const last = explicitPort ? basePort : Math.min(basePort + 19, 65535);
+  for (let p = basePort; p <= last; p++) {
+    const state = await probe(p);
+    if (state !== 'other') { port = p; return state; }
+  }
+  if (explicitPort) fail(`Port ${basePort} is used by another program or another MiniEmpireOS. Close it or choose another port: AGENT_OFFICE_PORT=4318 npm start`);
+  fail(`Ports ${basePort}-${last} are all in use. Choose a port: AGENT_OFFICE_PORT=5000 npm start`);
 }
 
 function openBrowser() {
@@ -75,12 +90,13 @@ function ensureBuild() {
   run(process.execPath, [at('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--config', 'web/vite.config.ts'], {}, 'The interface failed to build. Fix the vite error above; if it is a dependency problem, delete node_modules and run again.');
 }
 
-const state = await probe();
+const state = await choosePort();
+process.env.STUDIO_PORT = String(port);
+url = `http://localhost:${port}`;
+if (port !== basePort) console.log(`Port ${basePort} is taken (another MiniEmpireOS or program); using ${port}.`);
 if (state === 'app') {
   console.log('MiniEmpireOS is already running.');
   openBrowser();
-} else if (state === 'other') {
-  fail(`Port ${port} is used by another program. Close it or choose another port: AGENT_OFFICE_PORT=4318 npm start`);
 } else {
   ensureDependencies();
   ensureOrganization();

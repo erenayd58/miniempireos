@@ -40,7 +40,7 @@ cd miniempireos
 npm start
 ```
 
-Bu tek komut bağımlılıkları kurar, ilk çalıştırmada hangi şablonu istediğinizi sorar, arayüzü derler ve http://127.0.0.1:4317 adresini açar. Windows'ta `start.cmd` dosyasına çift tıklayabilir, macOS ve Linux'ta `./start.sh` çalıştırabilirsiniz.
+Bu tek komut bağımlılıkları kurar, ilk çalıştırmada hangi şablonu istediğinizi sorar, arayüzü derler ve http://localhost:4317 adresini açar. Windows'ta `start.cmd` dosyasına çift tıklayabilir, macOS ve Linux'ta `./start.sh` çalıştırabilirsiniz. 4317 portu doluysa (örneğin başka bir MiniEmpireOS çalışıyorsa) bir sonraki boş port kullanılır ve ekrana yazılır; kendiniz seçmek için `AGENT_OFFICE_PORT` ayarlayın.
 
 Ardından aynı klasörde Claude Code'u başlatın:
 

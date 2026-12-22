@@ -40,7 +40,7 @@ cd miniempireos
 npm start
 ```
 
-That one command installs dependencies, asks which template you want on the first run, builds the interface and opens http://127.0.0.1:4317. On Windows you can also double-click `start.cmd`; on macOS and Linux use `./start.sh`.
+That one command installs dependencies, asks which template you want on the first run, builds the interface and opens http://localhost:4317. On Windows you can also double-click `start.cmd`; on macOS and Linux use `./start.sh`. If port 4317 is busy (for example another MiniEmpireOS is running), the next free port is used and printed; set `AGENT_OFFICE_PORT` to choose one.
 
 Then, in the same folder, start Claude Code:
 

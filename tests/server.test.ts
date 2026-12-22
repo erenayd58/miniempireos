@@ -45,6 +45,21 @@ const ev = (type: 'tool.start' | 'agent.idle', actor = LEAD, extra: object = {})
     ? { type, actor, origin: 'hook', data: { tool: 'Grep', category: 'reading', summary: 'search' }, ...extra }
     : { type, actor, origin: 'hook', data: {}, ...extra })!;
 
+describe('localhost redirect and workspace id', () => {
+  it('sends page loads on 127.0.0.1 to localhost (WebAuthn needs the name) but leaves API calls alone', async () => {
+    const page = await get('/office?x=1', { host: '127.0.0.1:4317', accept: 'text/html' });
+    expect(page.status).toBe(302);
+    expect(page.headers.get('location')).toBe('http://localhost:4317/office?x=1');
+    expect((await get('/office', { host: 'localhost:4317', accept: 'text/html' })).status).not.toBe(302);
+    expect((await get('/api/usage', { host: '127.0.0.1:4317', accept: 'text/html' })).status).toBe(200);
+  });
+  it('reports a stable workspace id that does not contain the path', async () => {
+    const a = await (await get('/api/workspace')).json() as { id: string };
+    expect(a.id).toMatch(/^[0-9a-f]{16}$/);
+    expect(((await (await get('/api/workspace')).json()) as { id: string }).id).toBe(a.id);
+  });
+});
+
 describe('security: Host and Origin', () => {
   it('rejects a non-local Host header as DNS rebinding', async () => {
     for (const host of ['evil.example', 'evil.example:4317', '127.0.0.1.evil.example', 'localhost.evil.example:80']) {

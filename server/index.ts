@@ -18,7 +18,7 @@ const transcripts = process.env.STUDIO_TRANSCRIPTS === 'off' ? null : new Transc
 const studio = createApp({ db, root: ROOT, webDist: path.join(ROOT, 'web', 'dist'), transcripts });
 
 const server = serve({ fetch: studio.app.fetch, port, hostname: '127.0.0.1' }, (info) => {
-  console.log(`MiniEmpireOS server listening on http://127.0.0.1:${info.port}`);
+  console.log(`MiniEmpireOS server listening on http://localhost:${info.port} (bound to 127.0.0.1 only)`);
   studio.start();
 });
 server.on('error', (error: NodeJS.ErrnoException) => {

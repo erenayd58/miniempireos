@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
@@ -108,6 +108,11 @@ export function createApp(deps: AppDeps) {
   app.use('*', async (c, next) => {
     const host = hostnameOf(c.req.header('host') ?? new URL(c.req.url).host);
     if (!isLocal(host)) return c.json({ error: 'Access from this address is not allowed.' }, 403);
+    // WebAuthn (owner key) only works on the name `localhost`, not on an IP address: send browser page loads there. API calls keep working on 127.0.0.1.
+    if (host === '127.0.0.1' && c.req.method === 'GET' && !c.req.path.startsWith('/api/') && (c.req.header('accept') ?? '').includes('text/html')) {
+      const port = new URL(`http://${c.req.header('host') ?? ''}`).port;
+      return c.redirect(`http://localhost${port ? `:${port}` : ''}${c.req.path}${new URL(c.req.url).search}`, 302);
+    }
     const method = c.req.method;
     if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
       const origin = c.req.header('origin');
@@ -164,6 +169,8 @@ export function createApp(deps: AppDeps) {
     } finally { if (!nested) db.exec('COMMIT'); }
   };
   app.get('/api/snapshot', (c) => c.json(snapshot()));
+  // Lets `npm start` tell this workspace's server apart from another MiniEmpireOS (or another program) on the same port. No path is exposed, only a hash.
+  app.get('/api/workspace', (c) => c.json({ id: createHash('sha256').update(path.resolve(root)).digest('hex').slice(0, 16) }));
 
   app.get('/api/stream', (c) => {
     const header = c.req.header('last-event-id');
